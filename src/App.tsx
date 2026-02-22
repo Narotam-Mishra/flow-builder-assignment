@@ -9,7 +9,6 @@ import {
   useEdgesState,
   type Connection,
   type Node,
-  type Edge,
   type OnNodesDelete,
   type OnEdgesDelete,
   Panel,
@@ -114,7 +113,7 @@ export default function App() {
       );
       const sourceNode = nodes.find((n) => n.id === connection.source);
       if (sourceNode) {
-        const data = sourceNode.data as { edges?: FlowEdge[] };
+        const data = sourceNode.data as { prompt?: string; description?: string; edges?: FlowEdge[] };
         const existing = data.edges ?? [];
         const newEdge: FlowEdge = {
           to_node_id: connection.target,
@@ -183,7 +182,7 @@ export default function App() {
     deleted.forEach((edge) => {
       const source = nodes.find((n) => n.id === edge.source);
       if (!source) return;
-      const data = source.data as { edges?: FlowEdge[] };
+      const data = source.data as { prompt?: string; description?: string; edges?: FlowEdge[] };
       const edgesList = (data.edges ?? []).filter(
         (e) => !(e.to_node_id === edge.target && e.condition === (edge.label as string))
       );
@@ -216,7 +215,7 @@ export default function App() {
         selectedEdges.forEach((edge) => {
           const source = nodes.find((n) => n.id === edge.source);
           if (!source) return;
-          const data = source.data as { edges?: FlowEdge[] };
+          const data = source.data as { prompt?: string; description?: string; edges?: FlowEdge[] };
           const edgesList = (data.edges ?? []).filter(
             (e) => !(e.to_node_id === edge.target && (e.condition === (edge.label as string) || !edge.label))
           );

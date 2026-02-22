@@ -1,8 +1,6 @@
 import type { Node as RFNode, Edge as RFEdge } from '@xyflow/react';
 import type { FlowSchema, Node, Edge } from './types';
 
-const DEFAULT_POSITION = { x: 100, y: 100 };
-
 export function schemaToReactFlow(schema: FlowSchema): { nodes: RFNode[]; edges: RFEdge[] } {
   const nodes: RFNode[] = schema.nodes.map((n, i) => ({
     id: n.id,
@@ -74,7 +72,7 @@ export function createEmptySchema(): FlowSchema {
   };
 }
 
-export function createNewNode(id: string, position?: { x: number; y: number }): Node {
+export function createNewNode(id: string): Node {
   return {
     id,
     prompt: id,
