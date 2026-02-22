@@ -1,4 +1,4 @@
-import type { FlowSchema, Node, Edge, ValidationError } from './types';
+import type { FlowSchema, ValidationError } from './types';
 
 export function validateFlow(schema: FlowSchema): ValidationError[] {
   const errors: ValidationError[] = [];
